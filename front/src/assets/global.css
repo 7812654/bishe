@@ -1,0 +1,43 @@
+.card {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
+    margin: 10px;
+}
+
+.divStyle {
+    background-color: rgba(245, 242, 242, 0.16);
+    box-shadow: inset 0 0 10px rgb(224, 224, 232);
+    margin: 13px;
+    padding: 16px;
+}
+
+.tech-style {
+    position: absolute;
+    width: 310px;
+    height: 480px;
+    left: 50%;          /* 水平居中起点 */
+    top: 60%;           /* 垂直居中起点 */
+    transform: translate(-50%, -50%); /* 通过偏移实现精准居中 */
+    background: linear-gradient(
+            to bottom right,
+            rgb(245, 240, 240) 30%,  /* 添加透明度 0.8 */
+            rgba(245, 150, 8, 0.9)         /* 添加透明度 0.8 */
+    );
+    border: 2px solid #e0a959; /* 橙色边框 */
+    border-radius: 10px; /* 圆角 */
+    box-shadow: 0 0 15px rgb(246, 227, 89), 0 0 30px rgba(154, 227, 86, 0.3); /* 多重阴影，营造科技感 */
+    backdrop-filter: blur(10px); /* 背景模糊效果 */
+    transition: all 0.3s ease; /* 过渡效果，使样式变化更平滑 */
+}
+
+.welcome-title{
+    position: absolute ;
+    top: 70px;
+    width: 600px;
+    left:30px;
+
+    color: white;
+    font-weight: bold;
+    text-shadow: #5555ed 1px 1px 2px;
+}

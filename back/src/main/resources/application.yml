@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/test?useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: 123456
+
+
+  mail:
+    host: smtp.163.com
+    username: laofeibaobei0331@163.com
+    password: JZgyZUgy9LreTfVZ
+    properties:
+      from: laofeibaobei0331@163.com
+
+  data:
+    redis:
+      database: 0
+      host: localhost
+      port: 6379
+
+logging:
+  file:
+    name: D:\ZhouYangFile\test\protect\back\src\main\resources\log\application.log
+
+
