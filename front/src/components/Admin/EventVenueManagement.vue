@@ -147,14 +147,23 @@
   </div>
   <!--赛事场地信息展示-->
   <div class="card" style="min-height: calc(100vh - 80px)">
-    <el-table stripe>
-      <el-table-column label="序号"></el-table-column>
-      <el-table-column label="ID"></el-table-column>
-      <el-table-column label="名称"></el-table-column>
-      <el-table-column label="图片"></el-table-column>
-      <el-table-column label="场地类型"></el-table-column>
-      <el-table-column label="状态"></el-table-column>
-      <el-table-column label="操作"></el-table-column>
+    <el-table :data="venues" stripe>
+      <el-table-column label="序号" type="index"></el-table-column>
+      <el-table-column label="ID" prop="id"></el-table-column>
+      <el-table-column label="名称" prop="name"></el-table-column>
+      <el-table-column label="图片">
+        <template #default="{ row }">
+          <el-image v-for="(image, index) in row.imageUrls" :key="index" :src="image" style="width: 50px; height: 50px; margin: 5px;"></el-image>
+        </template>
+      </el-table-column>
+      <el-table-column label="场地类型" prop="type"></el-table-column>
+      <el-table-column label="状态" prop="status"></el-table-column>
+      <el-table-column label="操作">
+        <template #default="{ row }">
+          <el-button @click="editVenue(row)">编辑</el-button>
+          <el-button @click="deleteVenue(row.id)">删除</el-button>
+        </template>
+      </el-table-column>
     </el-table>
   </div>
 </template>
@@ -162,7 +171,7 @@
 <script lang="ts" setup>
 import {Edit, Search} from "@element-plus/icons-vue";
 import { reactive, ref, onMounted } from 'vue'
-import {ElDatePicker, ElForm, ElMessage} from 'element-plus';
+import {ElButton, ElDatePicker, ElForm, ElImage, ElMessage, ElTable, ElTableColumn} from 'element-plus';
 import axios, {post} from 'axios';
 
 const dialogFormVisible = ref(false)
@@ -231,9 +240,9 @@ const save = () => {
       const districtName = districtObj ? districtObj.name : '';
       const formData = {
         name: form.name,
-        province: form.province,
-        city: form.city,
-        district: form.district,
+        province: provinceName,
+        city: cityName,
+        district: districtName,
         address: form.address,
         type: form.type,
         price: parseFloat(form.price), // 转换为数字
@@ -363,6 +372,35 @@ onMounted(() => {
   }
   getProvinces();
 });
+
+
+const venues = ref([]);
+
+const fetchVenues = async () => {
+  try {
+    const response = await axios.get('/api/admin/GetVenues');
+    venues.value = response.data.data;
+
+  } catch (error) {
+
+  }
+};
+
+
+onMounted(() => {
+  fetchVenues();
+});
+
+
+
+
+
+
+
+
+
+
+
 </script>
 
 <style scoped>
