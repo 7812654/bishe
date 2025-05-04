@@ -9,7 +9,7 @@
 
     <div style="flex:1;">
       <el-image style="width: 100%;height: 100%;"
-                src="src/assets/img/4.jpg"/>
+                src="src/assets/img/5.jpg"/>
     </div>
 
 

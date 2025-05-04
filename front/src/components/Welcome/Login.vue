@@ -32,9 +32,8 @@
 
           <span class="radio-label"></span>
           <el-radio-group v-model="form.role" class="el-radio">
-            <el-radio label="USER" >用户</el-radio>
-            <el-radio label="MERCHANT" >商家</el-radio>
-            <el-radio label="ADMIN" >管理员</el-radio>
+            <el-radio label="用户"  value="USER"></el-radio>
+            <el-radio label="管理员"  value="ADMIN"></el-radio>
           </el-radio-group>
         </div>
 
@@ -84,8 +83,6 @@ const login = () => {
         ElMessage.success("登录成功!");
         if(form.role==='USER')
           router.push("/User");
-        else if(form.role==='MERCHANT')
-          router.push("/Merchant");
         else if(form.role==='ADMIN')
           router.push("/Admin");
 

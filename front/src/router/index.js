@@ -32,19 +32,24 @@ const router = createRouter({
       component: () => import('@/components/Welcome/ForgetPassword.vue')
     },
     {
-      path:'/Merchant',
-      name:'Merchant',
-      component: () => import('@/components/Merchant/MerchantHome.vue'),
+      path:'/admin',
+      name:'admin',
+      component: () => import('@/components/Admin/AdminHome.vue'),
       children:[
         {
           path:'',
           name:'Picture',
-          component: () => import('@/components/Merchant/Picture.vue')
+          component: () => import('@/components/Admin/Picture.vue')
         },{
           path:'/RoomManagement',
           name:'RoomManagement',
-          component: () => import('@/components/Merchant/RoomManagement.vue')
+          component: () => import('@/components/Admin/RoomManagement.vue')
         },
+        {
+          path:'/EventVenueManagement',
+          name:'EventVenueManagement',
+          component: () => import('@/components/Admin/EventVenueManagement.vue')
+        }
       ]
     },
     {
@@ -53,12 +58,15 @@ const router = createRouter({
       component: () => import('@/components/User/UserHome.vue')
     },
     {
-      path:'/Admin',
-      name:'Admin',
-      component: () => import('@/components/Admin/AdminHome.vue')
+      path:'/test',
+      name:'test',
+      component: () => import('@/components/Welcome/test.vue')
+    },
+    {
+      path:'/EventAnnouncement',
+      name:'EventAnnouncement',
+      component: () => import('@/components/Admin/EventAnnouncement.vue')
     }
-
-
 
 
 

@@ -19,7 +19,7 @@ import java.util.Set;
 
 @Validated
 @RestController
-@RequestMapping("/api/merchant")
+@RequestMapping("/api/admin")
 public class MerchantController {
 
     private static final Logger logger = LoggerFactory.getLogger(MerchantController.class);
@@ -30,19 +30,7 @@ public class MerchantController {
 
     @PostMapping("/AddRoom")
     public RestBean<String> AddRoom(
-//            @RequestParam(value = "formData.name", required = false) String name,
-//            @RequestParam(value = "province", required = false) String province,
-//            @RequestParam(value = "city", required = false) String city,
-//            @RequestParam(value = "district", required = false) String district,
-//            @RequestParam(value = "address", required = false) String address,
-//            @RequestParam(value = "type", required = false) String type,
-//            @RequestParam(value = "price", required = false) Double price,
-//            @RequestParam(value = "peopleNum", required = false) Integer peopleNum,
-//            @RequestParam(value = "commend", required = false) String commend,
-//            @RequestParam(value = "facilities", required = false) String facilities,
-//            @RequestParam(value = "toiletries", required = false) String toiletries,
-//            @RequestParam(value = "foods", required = false) String foods,
-//            @RequestParam(value = "imageUrls", required = false) String imageUrls,
+
             @RequestBody Room room,
             HttpSession session
     ) {
@@ -51,23 +39,9 @@ public class MerchantController {
         String role = (String) session.getAttribute("role");
         logger.info("从会话中获取的用户角色: {}", role);
         System.out.println(role);
-//        Room room = new Room();
-//        room.setName(name);
-//        room.setProvince(province);
-//        room.setCity(city);
-//        room.setDistrict(district);
-//        room.setAddress(address);
-//        room.setType(type);
-//        room.setPrice(price);
-//        room.setPeopleNum(peopleNum);
-//        room.setCommend(commend);
-//        room.setFacilities(facilities);
-//        room.setToiletries(toiletries);
-//        room.setFoods(foods);
-//        room.setImageUrls(imageUrls);
 
 
-        if ("MERCHANT".equals(role)) {
+        if ("ADMIN".equals(role)) {
 
 
             int result = merchantService.AddRoom(room);
@@ -79,7 +53,7 @@ public class MerchantController {
             return RestBean.failure(400, "添加失败");
         } else {
             logger.error("用户没有权限访问，当前用户角色: {}", role);
-            return RestBean.failure(401, "这是【商家】访问的资源，您没有权限访问！");
+            return RestBean.failure(401, "这是【管理员】访问的资源，您没有权限访问！");
         }
     }
 

@@ -1,9 +1,13 @@
 <template>
 
-  <div style="width: 100vw;height: 100vh;overflow: hidden;display: flex">
-    <div style="flex:1;">
-      <el-image style="width: 100%;height: 100%;"
-                src="src/assets/img/1.jpg"/>
+  <div style="width: 100vw; height: 100vh; overflow: hidden; position: relative;">
+    <!-- 背景图片容器 -->
+    <div style="position: absolute; width: 100%; height: 100%; z-index: 0">
+      <el-image
+          style="width: 100%; height: 100%"
+          src="src/assets/img/5.jpg"
+          fit="cover"
+      />
     </div>
 
     <div class="welcome-title">
@@ -256,5 +260,31 @@ const rules = {
 </script>
 
 <style scoped>
+.welcome-title{
+  position: absolute ;
+  top: 20px;
+  width: auto !important;
+  white-space: nowrap; /* 禁止换行 */
+  left:50%;/*定位到水平居中线*/
+  color: white;
+  font-weight: bold;
+  transform: translateX(-50%); /* 向左回退自身宽度50% */
+  letter-spacing: 5px;  /* 字间距（按需调整数值）*/
+  text-shadow: #ed7855 1px 1px 2px; /* 文本阴影：颜色、水平偏移、垂直偏移、模糊半径 */
+  text-align: center;/*文字居中*/
+}
 
+.type-title {
+  position: absolute ;
+  top:13%;
+  width: auto !important;
+  white-space: nowrap; /* 禁止换行 */
+  left:45%;/*定位到水平居中线*/
+  color: white;
+  font-weight: bold;
+  transform: translateX(-50%); /* 向左回退自身宽度50% */
+  letter-spacing: 5px;  /* 字间距（按需调整数值）*/
+  text-shadow: #ed7855 1px 1px 2px; /* 文本阴影：颜色、水平偏移、垂直偏移、模糊半径 */
+  text-align: center;/*文字居中*/
+}
 </style>

@@ -2,7 +2,7 @@
   <div style="text-align: center; margin: 0 20px">
     <div style="margin-top: 10px">
       <div style="font-size: 30px; font-weight: bold">注册账号</div>
-      <div style="margin: 10px;font-size: 14px">开启温馨民宿之旅,共赴民宿温暖之约!</div>
+      <div style="margin: 10px;font-size: 14px">开启智能编排新章，共赴热血竞技之约!</div>
       <div style="width: 250px">
         <el-form :model="form" :rules="rules" @validate="onValidate" ref="refForm">
           <el-form-item prop="name">
@@ -32,8 +32,8 @@
           <el-form-item prop="role">
             <el-select v-model="form.role" placeholder="请选择身份">
               <el-option label="用户" value="USER"></el-option>
-              <el-option label="商家" value="MERCHANT"></el-option>
               <el-option label="管理员" value="ADMIN"></el-option>
+
             </el-select>
           </el-form-item>
 
