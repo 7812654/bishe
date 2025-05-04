@@ -9,4 +9,6 @@ public interface VenueService {
     int addVenue(Venue venue);
     int updateVenue(Venue venue);
     int deleteVenue(int id);
+
+    List<Venue> searchVenuesByName(String name);
 }

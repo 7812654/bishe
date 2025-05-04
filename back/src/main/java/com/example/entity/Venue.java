@@ -1,7 +1,6 @@
 package com.example.entity;
 
 import lombok.Data;
-import java.util.List;
 
 @Data
 public class Venue {
@@ -19,6 +18,7 @@ public class Venue {
     private String imageUrls;
     private String date;
     private String teams;
+
 
 
 }

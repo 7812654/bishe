@@ -38,7 +38,9 @@ public class VenueController {
     }
 
     @PutMapping("/UpdateVenue/{id}")
-    public RestBean<Venue> updateVenue(@RequestBody Venue venue) {
+    public RestBean<Venue> updateVenue(@PathVariable String id,@RequestBody Venue venue) {
+        venue.setId(id);
+
         int result = venueService.updateVenue(venue);
         if (result > 0) {
             return RestBean.success(venue);
@@ -56,4 +58,20 @@ public class VenueController {
             return RestBean.failure(500, "删除失败");
         }
     }
+
+
+    @GetMapping("/SearchVenues")
+    public RestBean<List<Venue>> searchVenues(@RequestParam(required = false) String name) {
+        List<Venue> venues;
+        if (name != null && !name.isEmpty()) {
+            // 调用服务层的搜索方法，根据名称搜索场地
+            venues = venueService.searchVenuesByName(name);
+        } else {
+            // 如果没有提供名称参数，返回所有场地
+            venues = venueService.getAllVenues();
+        }
+        return RestBean.success(venues);
+    }
+
 }
+

@@ -1,12 +1,13 @@
 <template>
   <div class="card" style="padding: 10px">
-    <el-input style="width: 200px;margin-right: 5px" placeholder="请输入赛事场地名称查询" >
+    <el-input
+        v-model="searchQuery"
+        style="width: 200px;margin-right: 5px" placeholder="请输入赛事场地名称查询" >
       <template #prefix>
         <el-icon><Search/></el-icon>
       </template>
     </el-input>
-    <el-button type="primary">查 询</el-button>
-  </div>
+    <el-button type="primary" @click="searchVenues">查 询</el-button>  </div>
   <!--添加赛事场地-->
   <div class="card" style="padding: 3px">
     <el-button @click="dialogFormVisible = true" type="primary"><el-icon><Edit /></el-icon>添加赛事场地</el-button>
@@ -153,7 +154,6 @@
       <el-table-column label="名称" prop="name"></el-table-column>
       <el-table-column label="图片">
         <template #default="{ row }">
-          <el-image v-for="(image, index) in row.imageUrls" :key="index" :src="image" style="width: 50px; height: 50px; margin: 5px;"></el-image>
         </template>
       </el-table-column>
       <el-table-column label="场地类型" prop="type"></el-table-column>
@@ -190,7 +190,8 @@ const form = reactive({
   facilities:[],
   imageUrls: [],
   date:'',
-  teams:''
+  teams:'',
+  id:'',
 })
 
 const provinces = ref([]);
@@ -224,56 +225,48 @@ const fileInputRef = ref<HTMLInputElement | null>(null);
 const imageUrls = ref<string[]>([]);
 const maxNum = 4;
 const save = () => {
-
   dialogFormVisible.value = false;
   form.imageUrls = imageUrls.value;
   refForm.value.validate((valid) => {
     if (valid) {
-      // 查找省份名称
-      const provinceObj = provinces.value.find(p => p.code === form.province);
-      const provinceName = provinceObj ? provinceObj.name : '';
-      // 查找城市名称
-      const cityObj = cities.value.find(c => c.code === form.city);
-      const cityName = cityObj ? cityObj.name : '';
-      // 查找区县名称
-      const districtObj = districts.value.find(d => d.code === form.district);
-      const districtName = districtObj ? districtObj.name : '';
+      // 组装包含id的数据（编辑时需要）
       const formData = {
+        id: form.id, // 必须包含id，用于后端识别更新
         name: form.name,
-        province: provinceName,
-        city: cityName,
-        district: districtName,
+        province: form.province, // 直接传递编码（非名称，名称由后端根据编码查询）
+        city: form.city,
+        district: form.district,
         address: form.address,
         type: form.type,
-        price: parseFloat(form.price), // 转换为数字
-        peopleNum: parseInt(form.peopleNum), // 转换为数字
+        price: parseFloat(form.price),
+        peopleNum: parseInt(form.peopleNum),
         commend: form.commend,
-        facilities: form.facilities.join(','), // 转换为字符串
-        imageUrls: form.imageUrls.join(','),//加上join，太长了，不加join是数组，不让传给后端
-        date:form.date,
-        teams:form.teams
+        facilities: form.facilities.join(','), // 数组转字符串（后端存储格式）
+        imageUrls: form.imageUrls.join(','),
+        date: form.date, // 日期会自动序列化为ISO字符串
+        teams: form.teams
       };
-      console.log(formData)
 
-      axios.post("/api/admin/AddVenue", formData,{
-        headers: {
-          'Content-Type': 'application/json'
-        }
+      // 根据是否有id判断请求类型和接口
+      const request = form.id ? axios.put : axios.post;
+      const url = form.id
+          ? `/api/admin/UpdateVenue/${form.id}` // 编辑接口（PUT请求，假设接口为/updateVenue）
+          : `/api/admin/AddVenue`; // 新增接口（POST请求）
+
+      request(url, formData, {
+        headers: { "Content-Type": "application/json" }
       })
           .then((response) => {
-
-            ElMessage.success("保存成功！");
-            setTimeout(()=>{
-              window.location.reload();
-            },2000)
+            // 提示信息区分新增和编辑
+            ElMessage.success(form.id ? "更新场地成功！" : "新增场地成功！");
+            fetchVenues(); // 刷新表格数据
           })
           .catch((error) => {
-
-            ElMessage.error("保存失败，请检查网络或输入内容！");
+            ElMessage.error(form.id ? "更新失败，请重试！" : "保存失败，请检查输入！");
+            console.error(error);
           });
     }
   });
-
 };
 
 const cancel = () => {
@@ -393,11 +386,68 @@ onMounted(() => {
 
 
 
+const editVenue = (row) => {
+  dialogFormVisible.value = true;
+  // 直接使用row中的字段（假设province/city/district是编码）
+  form.name = row.name;
+  form.type = row.type;
+  form.province = row.province; // 省份编码（如110000）
+  form.city = row.city; // 城市编码（如110100）
+  form.district = row.district; // 区县编码（如110101）
+  form.address = row.address;
+  form.price = row.price.toString(); // 输入框需要字符串
+  form.peopleNum = row.peopleNum.toString(); // 输入框需要字符串
+  form.commend = row.commend;
+  // 处理多选框：将数据库中的字符串拆分为数组（假设存储为"篮球架,照明设备"）
+  form.facilities = row.facilities.split(',');
+  // 处理图片：将数据库中的字符串拆分为数组（多个URL用逗号分隔）
+  form.imageUrls = row.imageUrls.split(',');
+  // 处理日期：假设后端返回ISO字符串，直接赋值给el-date-picker
+  form.date = row.date;
+  form.teams = row.teams;
+  form.id = row.id.toString(); // 确保获取的 id 为字符串类型
+
+  // 手动触发城市和区县的加载（避免下拉框无数据）
+  loadCitiesByProvince(); // 根据form.province加载城市
+  // 延迟加载区县（确保城市数据已加载）
+  setTimeout(() => {
+    if (form.city) { // 城市编码存在时加载区县
+      loadDistrictsByCity();
+    }
+  }, 100);
+};
 
 
 
+const deleteVenue = async (venueId) => {
+  try {
+    await axios.delete(`/api/admin/DeleteVenue/${venueId}`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+    ElMessage.success("删除成功！");
+    fetchVenues(); // 重新获取场地列表
+  } catch (error) {
+    ElMessage.error("删除失败，请检查网络或重试");
+  }
+};
 
+const searchQuery = ref(''); // 添加这一行
 
+const searchVenues = async () => {
+  const query = searchQuery.value; // 使用响应式变量的值
+  try {
+    const response = await axios.get(`/api/admin/SearchVenues?name=${query}`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+    venues.value = response.data.data;
+  } catch (error) {
+    ElMessage.error("搜索失败，请检查网络或输入内容");
+  }
+};
 
 
 

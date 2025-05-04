@@ -29,6 +29,7 @@ public class VenueServiceImpl implements VenueService {
     public int addVenue(Venue venue) {
 
         venue.setId(generateId());
+
         return venueMapper.addVenue(venue);
     }
 
@@ -49,5 +50,10 @@ public class VenueServiceImpl implements VenueService {
         } while (generatedIds.contains(id));
         generatedIds.add(id);
         return id;
+    }
+
+    @Override
+    public List<Venue> searchVenuesByName(String name) {
+        return venueMapper.searchVenuesByName(name);
     }
 }
