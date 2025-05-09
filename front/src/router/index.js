@@ -50,6 +50,17 @@ const router = createRouter({
           name:'EventVenueManagement',
           component: () => import('@/components/Admin/EventVenueManagement.vue')
         }
+        ,
+        {
+          path:'/EventAnnouncement',
+          name:'EventAnnouncement',
+          component: () => import('@/components/Admin/EventAnnouncement.vue')
+        },
+        {
+          path:'/CompetitionScheduling',
+          name:'CompetitionScheduling',
+          component: () => import('@/components/Admin/CompetitionScheduling.vue')
+        }
       ]
     },
     {
@@ -61,11 +72,6 @@ const router = createRouter({
       path:'/test',
       name:'test',
       component: () => import('@/components/Welcome/test.vue')
-    },
-    {
-      path:'/EventAnnouncement',
-      name:'EventAnnouncement',
-      component: () => import('@/components/Admin/EventAnnouncement.vue')
     }
 
 

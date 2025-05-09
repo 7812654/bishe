@@ -9,11 +9,12 @@
     <div style="width: 150px;border-right: 1px solid #ddd;min-height: calc(100vh - 60px)">
       <el-menu style="border-right:0;background-color:rgb(138,174,211);width: 150px;height: 745px">
         <el-menu-item @click="goToPage('Picture')"  class="has-divider">系统首页</el-menu-item>
-        <el-menu-item @click="goToPage('EventVenueManagement')" class="has-divider">赛事公告</el-menu-item>
+        <el-menu-item @click="goToPage('EventVenueManagement')" class="has-divider">赛事场地信息</el-menu-item>
+        <el-menu-item @click="goToPage('EventAnnouncement')" class="has-divider">赛事公告</el-menu-item>
         <el-menu-item  class="has-divider">单人赛事</el-menu-item>
         <el-menu-item  class="has-divider">团体赛事</el-menu-item>
-        <el-menu-item  class="has-divider">收入统计</el-menu-item>
-        <el-menu-item @click="goToPage('test')" class="has-divider">系统首页6</el-menu-item>
+        <el-menu-item @click="goToPage('CompetitionScheduling')" class="has-divider">赛事编排</el-menu-item>
+
       </el-menu>
 
     </div>
@@ -24,7 +25,16 @@
   </div>
 </div>
 
-
+  <template>
+    <div class="admin-container">
+      <!-- 原过渡包裹改为插槽 -->
+      <router-view v-slot="{ Component }">
+        <transition name="fade">
+          <component :is="Component" />
+        </transition>
+      </router-view>
+    </div>
+  </template>
 
 
 

@@ -2,7 +2,7 @@
   <div class="card" style="padding: 10px">
     <el-input
         v-model="searchQuery"
-        style="width: 200px;margin-right: 5px" placeholder="请输入赛事场地名称查询" >
+        style="width: 250px;margin-right: 5px" placeholder="请输入赛事场地名称查询" >
       <template #prefix>
         <el-icon><Search/></el-icon>
       </template>
