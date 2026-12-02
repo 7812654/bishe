@@ -79,13 +79,11 @@ public class AuthorizeServiceImpl implements AuthorizeService {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(from);
         message.setTo(email);
-        message.setSubject("民宿管理系统注册账户验证邮件 - " + role);
+        message.setSubject("篮球赛事智能化编排系统注册账户验证邮件 - " + role);
         if("USER".equals(role)){
-            message.setText("您正在对民宿管理系统的【 用户 】身份进行注册操作，验证码用于身份验证\n您的验证码为：" + code + "\n验证码有效时间为3分钟\n请勿将验证码泄露给他人");
-        }else if("MERCHANT".equals(role)){
-            message.setText("您正在对民宿管理系统的【 商家 】身份进行注册操作，验证码用于身份验证\n您的验证码为：" + code + "\n验证码有效时间为3分钟\n请勿将验证码泄露给他人");
+            message.setText("您正在对篮球赛事智能化编排系统的【 用户 】身份进行注册操作，验证码用于身份验证\n您的验证码为：" + code + "\n验证码有效时间为3分钟\n请勿将验证码泄露给他人");
         }else if("ADMIN".equals(role)){
-            message.setText("您正在对民宿管理系统的【 管理员 】身份进行注册操作，验证码用于身份验证\n您的验证码为：" + code + "\n验证码有效时间为3分钟\n请勿将验证码泄露给他人");
+            message.setText("您正在对篮球赛事智能化编排系统的【 管理员 】身份进行注册操作，验证码用于身份验证\n您的验证码为：" + code + "\n验证码有效时间为3分钟\n请勿将验证码泄露给他人");
         }
 
 

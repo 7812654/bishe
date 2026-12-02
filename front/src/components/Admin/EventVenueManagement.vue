@@ -1,13 +1,21 @@
 <template>
-  <div class="card" style="padding: 10px">
+  <div class="card search-container" style="display: flex; justify-content: center; align-items: center; gap: 20px;">
     <el-input
         v-model="searchQuery"
-        style="width: 250px;margin-right: 5px" placeholder="请输入赛事场地名称查询" >
+        style="width: 350px"
+        placeholder="请输入赛事场地名称查询"
+        clearable
+        @keyup.enter="searchVenues"
+    >
       <template #prefix>
         <el-icon><Search/></el-icon>
       </template>
     </el-input>
-    <el-button type="primary" @click="searchVenues">查 询</el-button>  </div>
+    <el-button type="primary" :loading="searching" style="margin-left: 15px;"@click="searchVenues">
+      <el-icon><Search /></el-icon>
+      查询
+    </el-button>
+  </div>
   <!--添加赛事场地-->
   <div class="card" style="padding: 3px">
     <el-button @click="dialogFormVisible = true" type="primary"><el-icon><Edit /></el-icon>添加赛事场地</el-button>
@@ -74,26 +82,8 @@
         <el-form-item label="场地介绍：" :label-width="formLabelWidth" style="font-weight: bold;"  >
           <el-input v-model="form.commend" autocomplete="off" />
         </el-form-item>
-        <!-- 比赛时间 -->
-        <el-form-item
-            label="比赛时间："
-            :label-width="formLabelWidth"
-            style="font-weight: bold;"
-        >
-          <el-date-picker
-              v-model="form.date"
-              type="datetime"
-              placeholder="选择比赛时间"
-          />
-        </el-form-item>
-        <!-- 参赛队伍 -->
-        <el-form-item
-            label="参赛队伍："
-            :label-width="formLabelWidth"
-            style="font-weight: bold;"
-        >
-          <el-input v-model="form.teams" autocomplete="off" placeholder="多个队伍用逗号分隔" />
-        </el-form-item>
+
+
 
         <!--8多选框 -->
         <div class="divStyle" style="width: 550px;margin-left: 35px;height: 180px;">
@@ -154,14 +144,38 @@
       <el-table-column label="名称" prop="name"></el-table-column>
       <el-table-column label="图片">
         <template #default="{ row }">
+          <el-image
+            v-if="row.imageUrls && row.imageUrls.split(',')[0]"
+            :src="'data:image/jpeg;base64,' + row.imageUrls.split(',')[0]"
+            :preview-src-list="row.imageUrls.split(',').map(url => 'data:image/jpeg;base64,' + url)"
+            :initial-index="0"
+            fit="contain"
+            style="width: 80px; height: 80px; border-radius: 4px; cursor: pointer;"
+            :preview-teleported="true"
+          />
+          <span v-else>暂无图片</span>
         </template>
       </el-table-column>
       <el-table-column label="场地类型" prop="type"></el-table-column>
-      <el-table-column label="状态" prop="status"></el-table-column>
-      <el-table-column label="操作">
+      <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
-          <el-button @click="editVenue(row)">编辑</el-button>
-          <el-button @click="deleteVenue(row.id)">删除</el-button>
+          <div class="table-operations">
+            <el-button type="primary" size="small" @click="editVenue(row)">
+              <el-icon><Edit /></el-icon>
+              编辑
+            </el-button>
+            <el-popconfirm
+              title="确定要删除这个场地吗？"
+              @confirm="deleteVenue(row.id)"
+            >
+              <template #reference>
+                <el-button type="danger" size="small">
+                  <el-icon><Delete /></el-icon>
+                  删除
+                </el-button>
+              </template>
+            </el-popconfirm>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -169,10 +183,10 @@
 </template>
 
 <script lang="ts" setup>
-import {Edit, Search} from "@element-plus/icons-vue";
+import {Edit, Search, Delete} from "@element-plus/icons-vue";
 import { reactive, ref, onMounted } from 'vue'
-import {ElButton, ElDatePicker, ElForm, ElImage, ElMessage, ElTable, ElTableColumn} from 'element-plus';
-import axios, {post} from 'axios';
+import {ElButton, ElDatePicker, ElForm, ElImage, ElMessage, ElTable, ElTableColumn, ElPopconfirm} from 'element-plus';
+import axios from 'axios';
 
 const dialogFormVisible = ref(false)
 const formLabelWidth = ref('120px');
@@ -226,7 +240,14 @@ const imageUrls = ref<string[]>([]);
 const maxNum = 4;
 const save = () => {
   dialogFormVisible.value = false;
-  form.imageUrls = imageUrls.value;
+  // 处理图片，去掉base64头部
+  form.imageUrls = imageUrls.value.map(url => {
+    // 如果包含base64头部，则去掉
+    if (url.includes('base64,')) {
+      return url.split('base64,')[1];
+    }
+    return url;
+  });
   refForm.value.validate((valid) => {
     if (valid) {
       // 组装包含id的数据（编辑时需要）
@@ -368,6 +389,7 @@ onMounted(() => {
 
 
 const venues = ref([]);
+const total = ref(0);  // 添加 total 变量定义
 
 const fetchVenues = async () => {
   try {
@@ -434,9 +456,11 @@ const deleteVenue = async (venueId) => {
 };
 
 const searchQuery = ref(''); // 添加这一行
+const searching = ref(false);
 
 const searchVenues = async () => {
-  const query = searchQuery.value; // 使用响应式变量的值
+  const query = searchQuery.value;
+  searching.value = true;
   try {
     const response = await axios.get(`/api/admin/SearchVenues?name=${query}`, {
       headers: {
@@ -444,12 +468,18 @@ const searchVenues = async () => {
       }
     });
     venues.value = response.data.data;
+    total.value = response.data.total || response.data.data.length;
   } catch (error) {
     ElMessage.error("搜索失败，请检查网络或输入内容");
+  } finally {
+    searching.value = false;
   }
 };
 
-
+// 添加组件名称
+defineOptions({
+  name: 'AdminEventVenueManagement'
+})
 
 </script>
 
@@ -469,5 +499,28 @@ const searchVenues = async () => {
 .el-form-item__content {
   display: flex;
   gap: 10px;
+}
+
+/* 添加图片预览相关样式 */
+:deep(.el-image-viewer__wrapper) {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+:deep(.el-image-viewer__img) {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+:deep(.el-image-viewer__actions) {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+:deep(.el-image-viewer__canvas) {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 </style>

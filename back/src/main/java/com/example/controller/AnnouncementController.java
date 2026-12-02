@@ -65,10 +65,10 @@ public class AnnouncementController {
     public RestBean<List<Announcement>> searchAnnouncement(@RequestParam(required = false) String name) {
         List<Announcement> announcements;
         if (name != null && !name.isEmpty()) {
-            // 调用服务层的搜索方法，根据名称搜索场地
+            // 调用服务层的搜索方法，根据名称搜索公告
             announcements = announcementService.searchAnnouncementByName(name);
         } else {
-            // 如果没有提供名称参数，返回所有场地
+            // 如果没有提供名称参数，返回所有公告
             announcements = announcementService.getAllAnnouncement();
         }
         return RestBean.success(announcements);

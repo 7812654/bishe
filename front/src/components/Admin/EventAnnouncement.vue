@@ -8,12 +8,18 @@
           placeholder="请输入公告标题查询"
           @keyup.enter="searchAnnouncements"
           clearable
+          style="width: 300px;height: 30px"
       >
         <template #prefix>
           <el-icon><Search /></el-icon>
         </template>
       </el-input>
       <el-button type="primary" @click="searchAnnouncements">查询</el-button>
+      <!-- 操作按钮 -->
+      <el-button type="primary" @click="openDialog" class="add-button">
+        <el-icon><Plus /></el-icon>&nbsp;&nbsp;添加公告
+
+      </el-button>
     </div>
 
     <!-- 添加/编辑对话框 -->
@@ -50,13 +56,10 @@
       </template>
     </el-dialog>
 
-    <!-- 操作按钮 -->
-    <el-button type="primary" @click="openDialog" class="add-button">
-      <el-icon><Plus /></el-icon>添加公告
-    </el-button>
+
 
     <!-- 公告列表 -->
-    <el-table :data="announcements" stripe>
+    <el-table :data="announcements" stripe height="525px">
       <el-table-column prop="title" label="标题" width="200" />
       <el-table-column prop="content" label="内容">
         <template #default="{ row }">
@@ -79,6 +82,7 @@
 </template>
 
 <script lang="ts" setup>
+import {Plus,Edit, Search} from "@element-plus/icons-vue";
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElLoading, type FormInstance } from 'element-plus'
 import axios from 'axios'

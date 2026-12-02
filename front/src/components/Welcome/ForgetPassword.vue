@@ -54,7 +54,6 @@
       <el-form-item prop="role">
         <el-select v-model="form.role" placeholder="请选择身份">
           <el-option label="用户" value="USER"></el-option>
-          <el-option label="商家" value="MERCHANT"></el-option>
           <el-option label="管理员" value="ADMIN"></el-option>
         </el-select>
       </el-form-item>

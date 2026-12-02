@@ -1,18 +1,35 @@
 <template>
-  <div style="height: 40px;background-color: rgba(246,235,239,0.82);
-            border-bottom: 1px solid rgba(255,255,255,0.76);
-            box-sizing: border-box;">
+  <div class="header">
+
+    <span class="system-name">
+      <img src="@/assets/img/欢迎.png" alt="" style="width: 30px; height: 30px; margin-right: 5px;">欢迎使用篮球赛事智能化编排系统</span>
+
   </div>
 
   <!--菜单栏-->
   <div  style="display:flex;">
     <div style="width: 150px;border-right: 1px solid #ddd;min-height: calc(100vh - 60px)">
       <el-menu style="border-right:0;background-color:rgb(138,174,211);width: 150px;height: 745px">
-        <el-menu-item @click="goToPage('Picture')"  class="has-divider">系统首页</el-menu-item>
-        <el-menu-item @click="goToPage('EventVenueManagement')" class="has-divider">赛事公告</el-menu-item>
-        <el-menu-item  class="has-divider">单人赛事</el-menu-item>
-        <el-menu-item  class="has-divider">团体赛事</el-menu-item>
-        <el-menu-item  class="has-divider">赛事编排</el-menu-item>
+        <el-menu-item @click="goToPage('userPicture')"  class="has-divider"
+                      style="height:90px;font-weight: bold; color: #000;font-size: 18px">
+          <img src="@/assets/img/首页.png" alt="" style="width: 30px; height: 30px; margin-right: 5px;">
+          系统首页</el-menu-item>
+        <el-menu-item @click="goToPage('userEventVenueManagement')" class="has-divider"
+                      style="height:90px;font-weight: bold; color: #000;font-size: 18px">
+          <img src="@/assets/img/赛事场地.png" alt="" style="width: 30px; height: 30px; margin-right: 5px;">
+          赛事场地</el-menu-item>
+        <el-menu-item @click="goToPage('userEventAnnouncement')" class="has-divider"
+                      style="height:90px;font-weight: bold; color: #000;font-size: 18px">
+          <img src="@/assets/img/赛事公告.png" alt="" style="width: 30px; height: 30px; margin-right: 5px;">
+          赛事公告</el-menu-item>
+        <el-menu-item @click="goToPage('userSolo')" class="has-divider"
+                      style="height:90px;font-weight: bold; color: #000;font-size: 18px">
+          <img src="@/assets/img/单人赛事.png" alt="" style="width: 30px; height: 30px; margin-right: 5px;">
+          单人赛事</el-menu-item>
+        <el-menu-item  @click="goToPage('userTeam')" class="has-divider"
+                       style="height:90px;font-weight: bold; color: #000;font-size: 18px">
+          <img src="@/assets/img/团体赛事.png" alt="" style="width: 30px; height: 30px; margin-right: 5px;">
+          团体赛事</el-menu-item>
       </el-menu>
 
     </div>
@@ -58,4 +75,29 @@ const goToPage=(page)=>{
   background-color: rgba(255, 255, 255, 0.78);
 
 }
+
+.user-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+
+.system-name {
+  padding: 3px 6px;
+  font-size: 30px;
+  font-weight: bolder;
+}
+.header {
+  height: 60px;
+  background: linear-gradient(to right, rgba(246, 229, 233, 0.99), #e9f4ff);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.76);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
 </style>

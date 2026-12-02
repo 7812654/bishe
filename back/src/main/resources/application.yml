@@ -21,5 +21,8 @@ spring:
 logging:
   file:
     name: D:\ZhouYangFile\test\protect\back\src\main\resources\log\application.log
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
 
 
